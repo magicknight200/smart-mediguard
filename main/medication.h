@@ -19,32 +19,36 @@
 #define MEDICATION_GRACE_PERIOD_MINUTES 30
 
 /* Monday = 0, Sunday = 6 */
-#define MEDICATION_MONDAY    (1U << 0)
-#define MEDICATION_TUESDAY   (1U << 1)
+#define MEDICATION_MONDAY (1U << 0)
+#define MEDICATION_TUESDAY (1U << 1)
 #define MEDICATION_WEDNESDAY (1U << 2)
-#define MEDICATION_THURSDAY  (1U << 3)
-#define MEDICATION_FRIDAY    (1U << 4)
-#define MEDICATION_SATURDAY  (1U << 5)
-#define MEDICATION_SUNDAY   (1U << 6)
+#define MEDICATION_THURSDAY (1U << 3)
+#define MEDICATION_FRIDAY (1U << 4)
+#define MEDICATION_SATURDAY (1U << 5)
+#define MEDICATION_SUNDAY (1U << 6)
 
-typedef enum {
+typedef enum
+{
     REMINDER_UPCOMING,
     REMINDER_DUE,
     REMINDER_CONFIRMED,
     REMINDER_MISSED
 } medication_reminder_state_t;
 
-typedef struct {
+typedef struct
+{
     uint8_t hour;
     uint8_t minute;
 } medication_dose_t;
 
-typedef struct {
+typedef struct
+{
     uint8_t dose_count;
     medication_dose_t doses[MEDICATION_MAX_DAILY_DOSES];
 } medication_daily_schedule_t;
 
-typedef struct {
+typedef struct
+{
     uint32_t id;
     char name[MEDICATION_NAME_MAX_LEN];
     char dosage[MEDICATION_DOSAGE_MAX_LEN];
@@ -55,10 +59,11 @@ typedef struct {
     bool enabled;
 } medication_t;
 
-typedef struct {
+typedef struct
+{
     /* Number of days since a Monday used as the simulation's day zero */
     uint32_t day_number;
-    uint8_t day_of_week;  /* Monday = 0, Sunday = 6 */
+    uint8_t day_of_week; /* Monday = 0, Sunday = 6 */
     uint8_t hour;
     uint8_t minute;
 } medication_datetime_t;

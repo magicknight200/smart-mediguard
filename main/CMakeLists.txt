@@ -1,6 +1,27 @@
-
 idf_component_register(
-    SRCS "main.c" "medication.c"
-    PRIV_REQUIRES spi_flash joltwallet__littlefs json
+    SRCS
+        "main.c"
+        "medication.c"
+        "display.c"
+        "input.c"
+        "wifi_time.c"
+        "lcd.c"
+        "joystick.c"
+        "alert.c"
+        "sensors.c"
+        "ui.c"
+        "med_editor.c"
+    PRIV_REQUIRES
+        spi_flash
+        joltwallet__littlefs
+        json
+        esp_wifi
+        esp_event
+        esp_netif
+        lwip
+        nvs_flash
+        driver
+        esp_driver_i2c
+        esp_adc
     INCLUDE_DIRS ""
 )
